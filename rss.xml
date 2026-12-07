@@ -1,15 +1,15 @@
-<?xml version="1.0" encoding="UTF-8" ?>
+<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">
-<channel>
-<title>Actualités Collège Charles Walch</title>
-<link>https://clg-walch.monbureaunumerique.fr/</link>
-<description>Actualités du collège Charles Walch</description>
+  <channel>
+    <title>Actualités Collège Charles Walch</title>
+    <link>https://clg-walch.monbureaunumerique.fr/</link>
+    <description>Flux RSS du collège Charles Walch</description>
 
-<item>
-<title>Flux RSS opérationnel</title>
-<link>https://clg-walch.monbureaunumerique.fr/</link>
-<description>Mise à jour automatique activée.</description>
-</item>
+    <item>
+      <title>Test automatique</title>
+      <link>https://clg-walch.monbureaunumerique.fr/</link>
+      <description>Le workflow fonctionne.</description>
+    </item>
 
-</channel>
+  </channel>
 </rss>
