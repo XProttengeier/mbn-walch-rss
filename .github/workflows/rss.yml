@@ -5,31 +5,38 @@ on:
   schedule:
     - cron: '0 */6 * * *'
 
+permissions:
+  contents: write
+
 jobs:
   update:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Récupération du dépôt
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Création du flux RSS
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Générer le RSS
         run: |
-          cat > rss.xml << 'EOF'
-          <?xml version="1.0" encoding="UTF-8" ?>
+          cat > rss.xml << EOF
+          <?xml version="1.0" encoding="UTF-8"?>
           <rss version="2.0">
-          <channel>
-          <title>Actualités Collège Charles Walch</title>
-          <link>https://clg-walch.monbureaunumerique.fr/</link>
-          <description>Actualités du collège Charles Walch</description>
+            <channel>
+              <title>Actualités Collège Charles Walch</title>
+              <link>https://clg-walch.monbureaunumerique.fr/</link>
+              <description>Flux RSS du collège Charles Walch</description>
 
-          <item>
-          <title>Flux RSS opérationnel</title>
-          <link>https://clg-walch.monbureaunumerique.fr/</link>
-          <description>Mise à jour automatique activée.</description>
-          </item>
+              <item>
+                <title>Test automatique</title>
+                <link>https://clg-walch.monbureaunumerique.fr/</link>
+                <description>Le workflow fonctionne.</description>
+              </item>
 
-          </channel>
+            </channel>
           </rss>
           EOF
 
