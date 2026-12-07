@@ -15,30 +15,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Installer Python
-        uses: actions/setup-python@v5
+      - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
 
-      - name: Générer le RSS
-        run: |
-          cat > rss.xml << EOF
-          <?xml version="1.0" encoding="UTF-8"?>
-          <rss version="2.0">
-            <channel>
-              <title>Actualités Collège Charles Walch</title>
-              <link>https://clg-walch.monbureaunumerique.fr/</link>
-              <description>Flux RSS du collège Charles Walch</description>
-
-              <item>
-                <title>Test automatique</title>
-                <link>https://clg-walch.monbureaunumerique.fr/</link>
-                <description>Le workflow fonctionne.</description>
-              </item>
-
-            </channel>
-          </rss>
-          EOF
+      - name: Génération RSS
+        run: python generate_rss.py
 
       - name: Commit
         run: |
