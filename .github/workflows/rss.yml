@@ -1,0 +1,42 @@
+name: Mise à jour RSS
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 */6 * * *'
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Récupération du dépôt
+        uses: actions/checkout@v4
+
+      - name: Création du flux RSS
+        run: |
+          cat > rss.xml << 'EOF'
+          <?xml version="1.0" encoding="UTF-8" ?>
+          <rss version="2.0">
+          <channel>
+          <title>Actualités Collège Charles Walch</title>
+          <link>https://clg-walch.monbureaunumerique.fr/</link>
+          <description>Actualités du collège Charles Walch</description>
+
+          <item>
+          <title>Flux RSS opérationnel</title>
+          <link>https://clg-walch.monbureaunumerique.fr/</link>
+          <description>Mise à jour automatique activée.</description>
+          </item>
+
+          </channel>
+          </rss>
+          EOF
+
+      - name: Commit
+        run: |
+          git config user.name "GitHub Actions"
+          git config user.email "actions@github.com"
+          git add rss.xml
+          git commit -m "Mise à jour RSS" || exit 0
+          git push
