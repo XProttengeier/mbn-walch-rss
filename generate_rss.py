@@ -1,34 +1,31 @@
 import requests
 from datetime import datetime
 
-URL = "https://clg-walch.monbureaunumerique.fr/"
+URL = "https://clg-walch.monbureaunumerique.fr/l-etablissement/actualites/blog.do"
 
 headers = {
-    "User-Agent": (
-        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-        "AppleWebKit/537.36 (KHTML, like Gecko) "
-        "Chrome/120.0 Safari/537.36"
-    )
+    "User-Agent": "Mozilla/5.0"
 }
 
-r = requests.get(
-    URL,
-    headers=headers,
-    timeout=20
-)
+try:
+    r = requests.get(URL, headers=headers, timeout=20)
+
+    status = r.status_code
+    taille = len(r.text)
+
+except Exception as e:
+    status = f"ERREUR {e}"
+    taille = 0
 
 rss = f"""<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">
 <channel>
 
-<title>Actualités Collège Charles Walch</title>
-<link>{URL}</link>
-<description>Test accès MBN</description>
+<title>Test MBN Actualités</title>
 
 <item>
-<title>Test connexion</title>
-<link>{URL}</link>
-<description>Code HTTP : {r.status_code}</description>
+<title>Résultat connexion</title>
+<description>Code={status} Taille={taille}</description>
 </item>
 
 </channel>
