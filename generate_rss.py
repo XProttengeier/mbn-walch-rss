@@ -1,5 +1,4 @@
 import requests
-from bs4 import BeautifulSoup
 from datetime import datetime
 
 URL = "https://clg-walch.monbureaunumerique.fr/"
@@ -11,11 +10,11 @@ rss = f"""<?xml version="1.0" encoding="UTF-8"?>
 <channel>
 <title>Actualités Collège Charles Walch</title>
 <link>{URL}</link>
-<description>Actualités du collège Charles Walch</description>
+<description>Test accès MBN</description>
 <lastBuildDate>{datetime.now()}</lastBuildDate>
 
 <item>
-<title>Connexion réussie au site MBN</title>
+<title>Test connexion</title>
 <link>{URL}</link>
 <description>Code HTTP : {r.status_code}</description>
 </item>
