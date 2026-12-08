@@ -1,15 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">
 <channel>
-<title>Actualités Collège Charles Walch</title>
-<link>https://clg-walch.monbureaunumerique.fr/</link>
-<description>Test accès MBN</description>
-<lastBuildDate>2026-12-08 10:31:14.482308</lastBuildDate>
+
+<title>Test MBN Actualités</title>
 
 <item>
-<title>Test connexion</title>
-<link>https://clg-walch.monbureaunumerique.fr/</link>
-<description>Code HTTP : 500</description>
+<title>Résultat connexion</title>
+<description>Code=500 Taille=39158</description>
 </item>
 
 </channel>
