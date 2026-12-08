@@ -18,6 +18,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - name: Installer dépendances
+        run: |
+          pip install requests beautifulsoup4
 
       - name: Génération RSS
         run: python generate_rss.py
